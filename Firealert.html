@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fire Alert System</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #fcfdfe, #ffffff);
+    color: #010101;
+    text-align: center;
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    margin-bottom: 20px;
+}
+
+/* Dashboard */
+.container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* Card */
+.card {
+    background: rgba(255,255,255,0.1);
+    padding: 20px;
+    border-radius: 15px;
+    width: 250px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* Status */
+.status {
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.safe {
+    color: lightgreen;
+}
+
+.danger {
+    color: red;
+    animation: blink 1s infinite;
+}
+
+/* Blink animation */
+@keyframes blink {
+    0% {opacity: 1;}
+    50% {opacity: 0.3;}
+    100% {opacity: 1;}
+}
+
+/* Buttons */
+button {
+    margin: 15px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.fire-btn {
+    background: red;
+    color: #fff;
+}
+
+.reset-btn {
+    background: green;
+    color: #fff;
+}
+</style>
+
+</head>
+<body>
+
+<h1>🚨 Fire Alert Monitoring System</h1>
+
+<div class="container">
+    <div class="card">
+        <h3>🌡 Temperature</h3>
+        <p id="temp">25°C</p>
+    </div>
+
+    <div class="card">
+        <h3>💨 Smoke Level</h3>
+        <p id="smoke">Normal</p>
+    </div>
+
+    <div class="card">
+        <h3>🚨 Status</h3>
+        <p id="status" class="status safe">SAFE</p>
+    </div>
+</div>
+
+<button class="fire-btn" onclick="triggerFire()">🔥 Trigger Fire</button>
+<button class="reset-btn" onclick="resetSystem()">✅ Reset</button>
+
+<script>
+let alarmSound = new Audio("https://www.soundjay.com/button/beep-07.wav");
+
+// Trigger fire
+function triggerFire() {
+    document.getElementById("temp").innerText = "85°C";
+    document.getElementById("smoke").innerText = "High";
+
+    let status = document.getElementById("status");
+    status.innerText = "FIRE ALERT!";
+    status.classList.remove("safe");
+    status.classList.add("danger");
+
+    alarmSound.play();
+}
+
+// Reset system
+function resetSystem() {
+    document.getElementById("temp").innerText = "25°C";
+    document.getElementById("smoke").innerText = "Normal";
+
+    let status = document.getElementById("status");
+    status.innerText = "SAFE";
+    status.classList.remove("danger");
+    status.classList.add("safe");
+
+    alarmSound.pause();
+    alarmSound.currentTime = 0;
+}
+</script>
+
+</body>
+</html>
