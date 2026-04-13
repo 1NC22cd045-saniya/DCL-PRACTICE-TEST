@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quotes Cards</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #000202, #000000);
+    margin: 0;
+    padding: 20px;
+    color: #fffbfb;
+}
+
+h1 {
+    text-align: center;
+}
+
+
+.search-box {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.search-box input {
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    width: 220px;
+}
+
+.search-box button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    margin-left: 10px;
+    cursor: pointer;
+}
+
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+
+.card {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    position: relative;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+
+.quote-id {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+
+.quote {
+    margin: 20px 0;
+}
+
+
+.author {
+    text-align: right;
+    font-weight: bold;
+}
+</style>
+
+</head>
+<body>
+
+<h1>Quotes Cards</h1>
+
+<div class="search-box">
+    <input type="text" id="searchInput" placeholder="Enter author first letter...">
+    <button onclick="searchQuotes()">Search</button>
+</div>
+
+<div class="container" id="container"></div>
+
+<script>
+
+const data = {
+quotes: [
+    {id:1, quote:"Your heart is the size of an ocean. Go find yourself in its hidden depths.", author:"Rumi"},
+    {id:2, quote:"Thinking is the capital, Enterprise is the way, Hard Work is the solution.", author:"Abdul Kalam"},
+    {id:3, quote:"If You Can't Make It Good, At Least Make It Look Good.", author:"Bill Gates"},
+    {id:4, quote:"If You Are Out To Describe The Truth, Leave Elegance To The Tailor.", author:"Albert Einstein"},
+    {id:5, quote:"Heart be brave. If you cannot be brave, just go.", author:"Rumi"},
+    {id:6, quote:"It is bad for a young man to sin; but worse for an old man.", author:"Abu Bakr"},
+    {id:7, quote:"Truth needs no elegance.", author:"Albert Einstein"},
+    {id:8, quote:"O man you are busy working for the world.", author:"Abu Bakr"},
+    {id:9, quote:"Children try to be unique but world makes them same.", author:"Abdul Kalam"},
+    {id:10, quote:"These capitalists act together to fleece people.", author:"Abraham Lincoln"},
+    {id:11, quote:"I don't believe in failure.", author:"Oprah Winfrey"},
+    {id:12, quote:"Do not get elated at victory.", author:"Abu Bakr"},
+    {id:13, quote:"Wear gratitude like a cloak.", author:"Rumi"},
+    {id:14, quote:"If you dream of beating me, wake up.", author:"Muhammad Ali"},
+    {id:15, quote:"I will praise any man that praises me.", author:"William Shakespeare"}
+]
+};
+
+const container = document.getElementById("container");
+
+
+function displayQuotes(quotes) {
+    container.innerHTML = "";
+
+    if (quotes.length === 0) {
+        container.innerHTML = "<h2>No quotes found 😢</h2>";
+        return;
+    }
+
+    quotes.forEach(q => {
+        const card = document.createElement("div");
+        card.classList.add("card");
+
+        card.innerHTML = `
+            <div class="quote-id">#${q.id}</div>
+            <div class="quote">"${q.quote}"</div>
+            <div class="author">- ${q.author}</div>
+        `;
+
+        container.appendChild(card);
+    });
+}
+
+
+displayQuotes(data.quotes);
+
+
+function searchQuotes() {
+    const input = document.getElementById("searchInput").value.toLowerCase();
+
+    const filtered = data.quotes.filter(q =>
+        q.author.toLowerCase().startsWith(input)
+    );
+
+    displayQuotes(filtered);
+}
+</script>
+
+</body>
+</html>
